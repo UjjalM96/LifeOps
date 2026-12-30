@@ -3,9 +3,132 @@ $Port = 8765
 $ExpectedHost = "127.0.0.1:$Port"
 $ExpectedOrigin = "http://$ExpectedHost"
 $IndexPath = Join-Path $PSScriptRoot "index.html"
+$IdleThresholdSeconds = 300
 
 if (-not (Test-Path -LiteralPath $IndexPath -PathType Leaf)) {
     throw "LifeOps index.html was not found beside this script."
+}
+
+if ($null -eq ("LifeOpsNative" -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+
+public static class LifeOpsNative
+{
+    [StructLayout(LayoutKind.Sequential)]
+    public struct LASTINPUTINFO
+    {
+        public uint cbSize;
+        public uint dwTime;
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool GetLastInputInfo(ref LASTINPUTINFO inputInfo);
+
+    [DllImport("user32.dll")]
+    public static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    public static extern uint GetWindowThreadProcessId(IntPtr windowHandle, out uint processId);
+}
+'@
+}
+
+$script:UsageState = @{
+    startedAt = [datetime]::UtcNow
+    lastSampleAt = [datetime]::UtcNow
+    activeSeconds = 0.0
+    idleSeconds = 0.0
+    trackedSessions = 0
+    currentMode = "idle"
+    applications = @{}
+    error = $null
+}
+
+function Get-ForegroundApplicationName {
+    $windowHandle = [LifeOpsNative]::GetForegroundWindow()
+    if ($windowHandle -eq [IntPtr]::Zero) {
+        return "Desktop"
+    }
+
+    [uint32]$processId = 0
+    $null = [LifeOpsNative]::GetWindowThreadProcessId($windowHandle, [ref]$processId)
+    if ($processId -eq 0) {
+        return "Desktop"
+    }
+
+    $process = Get-Process -Id $processId -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($null -eq $process) {
+        return "Unknown application"
+    }
+
+    return [string]$process.ProcessName
+}
+
+function Update-LifeOpsUsage {
+    $now = [datetime]::UtcNow
+    $elapsedSeconds = ($now - $script:UsageState.lastSampleAt).TotalSeconds
+    $script:UsageState.lastSampleAt = $now
+    $elapsedSeconds = [math]::Max(0, [math]::Min($elapsedSeconds, 5))
+    if ($elapsedSeconds -eq 0) {
+        return
+    }
+
+    $inputInfo = [LifeOpsNative+LASTINPUTINFO]::new()
+    $inputInfo.cbSize = [uint32][Runtime.InteropServices.Marshal]::SizeOf($inputInfo)
+    if (-not [LifeOpsNative]::GetLastInputInfo([ref]$inputInfo)) {
+        throw "Windows did not return the last-input time."
+    }
+    $script:UsageState.error = $null
+
+    $currentTick = [uint64]([Environment]::TickCount64 % 4294967296)
+    $idleMilliseconds = [int64]$currentTick - [int64]$inputInfo.dwTime
+    if ($idleMilliseconds -lt 0) {
+        $idleMilliseconds += 4294967296
+    }
+
+    if ($idleMilliseconds -ge ($IdleThresholdSeconds * 1000)) {
+        $script:UsageState.idleSeconds += $elapsedSeconds
+        $script:UsageState.currentMode = "idle"
+        return
+    }
+
+    if ($script:UsageState.currentMode -eq "idle") {
+        $script:UsageState.trackedSessions = [int]$script:UsageState.trackedSessions + 1
+    }
+    $script:UsageState.activeSeconds += $elapsedSeconds
+    $applicationName = Get-ForegroundApplicationName
+    if (-not $script:UsageState.applications.ContainsKey($applicationName)) {
+        $script:UsageState.applications[$applicationName] = 0.0
+    }
+    $script:UsageState.applications[$applicationName] += $elapsedSeconds
+    $script:UsageState.currentMode = "active"
+    $script:UsageState.error = $null
+}
+
+function Get-LifeOpsUsage {
+    $applications = @(
+        $script:UsageState.applications.GetEnumerator() |
+            Sort-Object -Property Value -Descending |
+            Select-Object -First 10 |
+            ForEach-Object {
+                [pscustomobject]@{
+                    name = [string]$_.Key
+                    seconds = [math]::Round([double]$_.Value, 1)
+                }
+            }
+    )
+
+    [pscustomobject]@{
+        startedAt = $script:UsageState.startedAt.ToString("o")
+        idleThresholdSeconds = $IdleThresholdSeconds
+        activeSeconds = [math]::Round([double]$script:UsageState.activeSeconds, 1)
+        idleSeconds = [math]::Round([double]$script:UsageState.idleSeconds, 1)
+        trackedSessions = [int]$script:UsageState.trackedSessions
+        applications = $applications
+        error = $script:UsageState.error
+    }
 }
 
 function Get-LifeOpsMetrics {
@@ -86,7 +209,7 @@ function Get-LifeOpsMetrics {
         systemDrive = [string]$env:SystemDrive
         drives = $drives
         battery = $batteryInfo
-    } | ConvertTo-Json -Depth 5 -Compress
+    }
 }
 
 function Send-LifeOpsResponse {
@@ -122,11 +245,25 @@ catch {
 
 $url = "$ExpectedOrigin/"
 Write-Host "LifeOps is running at $url" -ForegroundColor Green
-Write-Host "This local agent reads system metrics only. Press Ctrl+C to stop it."
+Write-Host "This local agent tracks active/idle time and foreground process names in memory only."
+Write-Host "No window titles, keystrokes, screenshots or document contents are collected. Press Ctrl+C to stop."
 Start-Process $url
 
 try {
     while ($true) {
+        try {
+            Update-LifeOpsUsage
+        }
+        catch {
+            $script:UsageState.error = $_.Exception.Message
+            Write-Host "Usage tracking failed: $($_.Exception.Message)" -ForegroundColor Red
+        }
+
+        if (-not $listener.Pending()) {
+            Start-Sleep -Seconds 1
+            continue
+        }
+
         $client = $listener.AcceptTcpClient()
         try {
             $stream = $client.GetStream()
@@ -175,7 +312,13 @@ try {
                     }
                     elseif ($requestPath -eq "/api/metrics") {
                         try {
-                            $body = [System.Text.Encoding]::UTF8.GetBytes((Get-LifeOpsMetrics))
+                            $systemMetrics = Get-LifeOpsMetrics
+                            $usage = Get-LifeOpsUsage
+                            $payload = [pscustomobject]@{
+                                systemMetrics = $systemMetrics
+                                usage = $usage
+                            }
+                            $body = [System.Text.Encoding]::UTF8.GetBytes(($payload | ConvertTo-Json -Depth 7 -Compress))
                         }
                         catch {
                             Write-Host "Metrics collection failed: $($_.Exception.Message)" -ForegroundColor Red
