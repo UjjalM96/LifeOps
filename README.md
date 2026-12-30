@@ -1,9 +1,11 @@
-# LifeOps — Phase 1
+# LifeOps — Phase 2
 
-A local-first browser prototype for a personal system and productivity dashboard.
+A local-first personal system dashboard with a small Windows 11 agent for live system metrics.
 
-## What works in Phase 1
+## What works
 - Responsive dashboard and navigation across all five modules.
+- Live computer uptime, total CPU usage, physical memory usage, system drive space and battery status from the local Windows agent.
+- Refresh system metrics every five seconds while the dashboard is open.
 - Save restart reminders (date, time, repeat choice and reminder lead time).
 - Postpone saved reminders by 30 minutes, 1 hour or 1 day.
 - Delete reminders with confirmation.
@@ -12,44 +14,35 @@ A local-first browser prototype for a personal system and productivity dashboard
 - Store data in this browser profile using localStorage.
 
 ## What does NOT work yet
-This is deliberately a browser-only Phase 1. It does not:
-- Read Windows CPU, RAM, disk, battery or uptime.
-- Measure active/idle time or application usage.
+The Phase 2 agent does not:
+- Measure computer-level active/idle time or application usage. Usage Analytics remains planned and collects no activity.
 - Run reminders when the browser is closed.
 - Create Windows Task Scheduler jobs.
 - Start applications, organise folders, back up files or clean temporary files.
 - Restart Windows.
 
-Those features require a local Windows agent and explicit permission. Do not interpret a saved reminder as an actual Windows restart schedule.
+Do not interpret a saved reminder as an actual Windows restart schedule.
 
-## Run on Windows 11 without installing Git or Python
-1. Extract the ZIP using Windows File Explorer.
-2. Open the `LifeOps_Phase1` folder.
-3. Double-click `index.html`.
-4. It should open in your default browser.
-5. Use System Management to create a test reminder a few minutes in the future.
-6. Refresh the page. The reminder should still be listed.
-7. Try +30 min, +1 hour, +1 day, Delete, and Export data.
-8. Change the well-being preferences, refresh, and confirm they remain saved.
+## Run on Windows 11
+1. Download and extract the complete repository ZIP.
+2. Double-click `Start-LifeOps.cmd`.
+3. LifeOps opens at `http://127.0.0.1:8765`. Keep the console window open while using the dashboard; press Ctrl+C in it to stop the agent.
+4. Confirm the header says **LIVE METRICS**. System metrics refresh every five seconds.
+5. If the agent cannot start, close another LifeOps window and try again. The agent uses port 8765.
 
-If your organisation's browser policy blocks local files, use the GitHub web interface to add `index.html` to a private repository, then download the repository ZIP and open it locally. Do not publish private usage data or credentials to a public repository.
+Opening `index.html` directly still shows the browser-only features but cannot connect to Windows metrics. The local agent serves the page and its read-only metrics API from the same loopback address. It binds only to `127.0.0.1`, accepts same-origin requests, and does not expose an API to the network.
 
 ## GitHub browser workflow
-1. Sign in to GitHub.
-2. Create a **Private** repository named `LifeOps`.
-3. Choose **Add file → Upload files**.
-4. Upload `index.html` and `README.md` from this folder.
-5. Commit the files to the repository.
-6. To run the app locally, keep/open the extracted local copy of `index.html`. GitHub is your source-code store; it is not the local Windows monitoring agent.
+The GitHub repository stores the source code. GitHub Pages is not configured; publishing the source does not run the local Windows agent. Live metrics are read only from the Windows PC where `Start-LifeOps.cmd` is running.
 
 ## Data and privacy
 - Schedules and preferences are stored in browser localStorage on this device/browser profile.
+- System metrics are requested locally by the dashboard and are not uploaded or saved by the agent.
+- Phase 2 does not collect application names, active/idle activity, keystrokes, screenshots or document contents.
 - Export data before clearing browser data.
-- No analytics are sent to a server.
 - Do not store passwords, access tokens or sensitive work information in this prototype.
 
 ## Planned next phases
-- Phase 2: local Windows agent for approved system metrics.
 - Phase 3: restart reminders connected to a permitted Windows scheduling mechanism, with confirmation and cancellation.
-- Phase 4: application/session tracking and digital well-being reports.
+- Phase 4: optional application/session tracking and digital well-being reports, with explicit approval.
 - Phase 5: safe allow-listed automation actions and history.

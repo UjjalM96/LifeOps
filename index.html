@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2d);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#071426;font-weight:700}button.secondary{background:#23334b;color:var(--text);border:1px solid var(--line)}button.danger{background:#6a2e3b;color:#ffe5e8}button:disabled{opacity:.45;cursor:not-allowed}
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{padding:24px 16px;border-right:1px solid var(--line);background:#0d1727}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 26px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6da8ff,#7bdbbd);display:grid;place-items:center;color:#071426;font-weight:900}.brand strong{font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.2px}.nav-label{padding:10px;color:#71839d;font-size:11px;font-weight:800;letter-spacing:1.3px}.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:3px 0;background:transparent;color:#aebbd0;font-weight:600;border:1px solid transparent}.nav button.active,.nav button:hover{background:#182941;border-color:#29415f;color:#fff}.nav .ico{width:22px;text-align:center}.sidebar-note{margin:28px 8px 0;padding:14px;background:#142238;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
-.main{min-width:0}.topbar{height:76px;padding:0 32px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.topbar h1{font-size:20px;margin:0}.topbar p{margin:2px 0 0;color:var(--muted);font-size:12px}.local-pill{font-size:12px;color:#9ee2c7;border:1px solid #285743;background:#143326;padding:7px 10px;border-radius:30px}.content{padding:28px 32px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.welcome h2{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(160deg,#142238,#111c2e);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-value{font-size:27px;font-weight:750;margin:12px 0 2px}.stat-foot{font-size:12px;color:var(--muted)}.stat-icon{font-size:19px;background:#203653;border-radius:10px;padding:7px}.two{grid-template-columns:1.2fr .8fr}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}.section-head h3{margin:0;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.list{display:grid;gap:10px}.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#0f1a2b;border:1px solid #203149;border-radius:12px}.list-row strong{display:block;font-size:13px}.list-row small{color:var(--muted)}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#203653;color:#b9d7ff;white-space:nowrap}.tag.green{background:#153b30;color:#9ce2c4}.tag.amber{background:#43351f;color:#f4d18e}.tag.red{background:#472833;color:#ffc1c7}
+.main{min-width:0}.topbar{height:76px;padding:0 32px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.topbar h1{font-size:20px;margin:0}.topbar p{margin:2px 0 0;color:var(--muted);font-size:12px}.local-pill{font-size:12px;color:#9ee2c7;border:1px solid #285743;background:#143326;padding:7px 10px;border-radius:30px;white-space:nowrap}.local-pill.offline{color:#f4d18e;border-color:#68512c;background:#3b301c}.content{padding:28px 32px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.welcome h2{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:18px}.card{background:linear-gradient(160deg,#142238,#111c2e);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-value{font-size:27px;font-weight:750;margin:12px 0 2px}.stat-foot{font-size:12px;color:var(--muted)}.stat-icon{font-size:19px;background:#203653;border-radius:10px;padding:7px}.two{grid-template-columns:1.2fr .8fr}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}.section-head h3{margin:0;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.list{display:grid;gap:10px}.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#0f1a2b;border:1px solid #203149;border-radius:12px}.list-row strong{display:block;font-size:13px}.list-row small{color:var(--muted)}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#203653;color:#b9d7ff;white-space:nowrap}.tag.green{background:#153b30;color:#9ce2c4}.tag.amber{background:#43351f;color:#f4d18e}.tag.red{background:#472833;color:#ffc1c7}
 .page{display:none}.page.active{display:block}.page-title{margin:0 0 5px;font-size:23px}.page-desc{margin:0 0 22px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field label{font-size:12px;color:#b5c2d5;font-weight:700}.field input,.field select{width:100%;padding:11px 12px;background:#0b1728;border:1px solid #30435d;border-radius:10px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.form-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.notice{padding:13px 15px;border-radius:12px;background:#182b42;border:1px solid #2a4667;color:#bdd7f7;font-size:13px;margin:14px 0}.notice.warn{background:#3b301c;border-color:#68512c;color:#f3d79c}.notice.good{background:#153326;border-color:#285943;color:#a6e5c9}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #344761;border-radius:12px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module{display:flex;gap:14px}.module .bigico{font-size:24px;width:46px;height:46px;display:grid;place-items:center;background:#203653;border-radius:13px;flex:none}.module h4{margin:0 0 4px}.module p{margin:0;color:var(--muted);font-size:12px}.meter{height:8px;background:#24344a;border-radius:20px;overflow:hidden}.meter span{display:block;height:100%;background:var(--accent);width:0}.footer{padding:20px 32px;color:#71839d;font-size:11px;border-top:1px solid var(--line)}.hidden{display:none!important}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 12px}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.sidebar-note{display:none}.nav button{width:auto;white-space:nowrap;padding:9px 11px}.topbar{padding:0 17px;height:65px}.content{padding:20px 16px}.welcome{display:block}.welcome button{margin-top:15px}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:22px}.form-grid,.module-grid{grid-template-columns:1fr}.footer{padding:18px}}
@@ -30,29 +30,32 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10
     <button data-page="reports"><span class="ico">▤</span>Reports & History</button>
     <button data-page="settings"><span class="ico">⚑</span>Settings</button>
   </nav>
-  <div class="sidebar-note">Local-first workspace<br><strong style="color:#dce8f7">Your data stays in this browser</strong><br><br>Windows monitoring will connect in a later phase.</div>
+  <div class="sidebar-note">Local-first workspace<br><strong style="color:#dce8f7">Your data stays on this device</strong><br><br>Windows system metrics require the local agent.</div>
 </aside>
 <main class="main">
-<header class="topbar"><div><h1 id="topTitle">Dashboard</h1><p>Personal System & Productivity Manager</p></div><span class="local-pill">● LOCAL MODE</span></header>
+<header class="topbar"><div><h1 id="topTitle">Dashboard</h1><p>Personal System & Productivity Manager</p></div><span class="local-pill offline" id="agentConnection">● AGENT OFFLINE</span></header>
 <div class="content">
 <section class="page active" id="page-dashboard">
   <div class="welcome"><div><h2>Welcome to LifeOps</h2><p>Your personal control centre for system health, usage and automation.</p></div><button onclick="showPage('system')">Manage system →</button></div>
   <div class="grid stats">
-    <div class="card"><div class="stat-top"><span>System uptime</span><span class="stat-icon">◷</span></div><div class="stat-value">Not connected</div><div class="stat-foot">Requires Windows agent · Phase 2</div></div>
-    <div class="card"><div class="stat-top"><span>Active computer time</span><span class="stat-icon">⌁</span></div><div class="stat-value">Not measured</div><div class="stat-foot">No usage data collected yet</div></div>
-    <div class="card"><div class="stat-top"><span>CPU / RAM</span><span class="stat-icon">▤</span></div><div class="stat-value">Not connected</div><div class="stat-foot">Live hardware metrics · Phase 2</div></div>
+    <div class="card"><div class="stat-top"><span>Computer uptime</span><span class="stat-icon">◷</span></div><div class="stat-value" id="computerUptime">—</div><div class="stat-foot" id="computerUptimeFoot">Windows agent required</div></div>
+    <div class="card"><div class="stat-top"><span>LifeOps active tab</span><span class="stat-icon">⌁</span></div><div class="stat-value" id="activeTabTime">00:00:00</div><div class="stat-foot">Counts while this browser tab is visible</div></div>
+    <div class="card"><div class="stat-top"><span>CPU usage</span><span class="stat-icon">▤</span></div><div class="stat-value" id="cpuUsage">—</div><div class="stat-foot">Live Windows metric</div></div>
+    <div class="card"><div class="stat-top"><span>Memory usage</span><span class="stat-icon">▤</span></div><div class="stat-value" id="memoryUsage">—</div><div class="stat-foot" id="memoryUsageFoot">Live Windows metric</div></div>
+    <div class="card"><div class="stat-top"><span>System drive</span><span class="stat-icon">▣</span></div><div class="stat-value" id="storageSummary">—</div><div class="stat-foot" id="storageSummaryFoot">Live Windows metric</div></div>
+    <div class="card"><div class="stat-top"><span>Battery</span><span class="stat-icon">▰</span></div><div class="stat-value" id="batterySummary">—</div><div class="stat-foot" id="batterySummaryFoot">Live Windows metric</div></div>
     <div class="card"><div class="stat-top"><span>Saved schedules</span><span class="stat-icon">◷</span></div><div class="stat-value" id="scheduleCount">0</div><div class="stat-foot">Stored locally in this browser</div></div>
   </div>
   <div class="grid two">
     <div class="card"><div class="section-head"><h3>Upcoming restart reminders</h3><button class="secondary" onclick="showPage('system')">Manage</button></div><div id="dashSchedules" class="list"><div class="empty">No restart reminders created yet.</div></div></div>
-    <div class="card"><div class="section-head"><h3>Phase 1 status</h3><span class="tag green">Foundation</span></div><div class="list">
+    <div class="card"><div class="section-head"><h3>Phase 2 status</h3><span class="tag green">Local monitoring</span></div><div class="list">
       <div class="list-row"><div><strong>Dashboard and navigation</strong><small>Available now</small></div><span class="tag green">Ready</span></div>
       <div class="list-row"><div><strong>Local settings and schedules</strong><small>Browser storage</small></div><span class="tag green">Ready</span></div>
-      <div class="list-row"><div><strong>Windows monitoring agent</strong><small>Hardware and app usage</small></div><span class="tag amber">Next phase</span></div>
+      <div class="list-row"><div><strong>Windows metrics agent</strong><small>CPU, memory, storage, battery and uptime</small></div><span class="tag amber" id="phase2AgentStatus">Agent offline</span></div>
       <div class="list-row"><div><strong>Actual Windows restart</strong><small>Requires local agent and permission</small></div><span class="tag amber">Later phase</span></div>
     </div></div>
   </div>
-  <div class="notice">LifeOps is currently a local web prototype. It does not yet monitor Windows or execute operating-system actions. It will never claim a restart or monitoring action succeeded until the Windows agent confirms it.</div>
+  <div class="notice" id="agentNotice">Start the local Windows agent to see live system metrics. LifeOps does not collect application activity, keystrokes, screenshots or document contents.</div>
 </section>
 
 <section class="page" id="page-system">
@@ -67,17 +70,17 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10
           <div class="field"><label for="repeat">Repeat</label><select id="repeat"><option value="none">Does not repeat</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
           <div class="field"><label for="remindBefore">Reminder before scheduled time</label><select id="remindBefore"><option value="0">At scheduled time</option><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></div>
         </div>
-        <div class="notice warn">A reminder is saved in LifeOps. Phase 1 cannot restart Windows, display reminders while the browser is closed, or run background tasks.</div>
+        <div class="notice warn">A reminder is saved in LifeOps. It cannot restart Windows, run while the browser is closed, or execute background tasks.</div>
         <div class="form-actions"><button type="submit">Save restart reminder</button><button type="reset" class="secondary">Clear</button></div>
       </form>
     </div>
-    <div class="card"><div class="section-head"><h3>System status</h3><span class="tag amber">Agent not connected</span></div>
+    <div class="card"><div class="section-head"><h3>System status</h3><span class="tag amber" id="systemAgentStatus">Agent not connected</span></div>
       <div class="list">
-        <div class="list-row"><div><strong>CPU usage</strong><small>Waiting for local agent</small></div><span class="muted">—</span></div>
-        <div class="list-row"><div><strong>Memory usage</strong><small>Waiting for local agent</small></div><span class="muted">—</span></div>
-        <div class="list-row"><div><strong>Storage and free space</strong><small>Waiting for local agent</small></div><span class="muted">—</span></div>
-        <div class="list-row"><div><strong>Battery</strong><small>Waiting for local agent</small></div><span class="muted">—</span></div>
-        <div class="list-row"><div><strong>Startup / shutdown history</strong><small>Waiting for local agent</small></div><span class="muted">—</span></div>
+        <div class="list-row"><div><strong>CPU usage</strong><small>Live total processor utilization</small></div><span class="muted" id="systemCpu">—</span></div>
+        <div class="list-row"><div><strong>Memory usage</strong><small id="systemMemoryDetail">Live physical memory utilization</small></div><span class="muted" id="systemMemory">—</span></div>
+        <div class="list-row"><div><strong>Storage and free space</strong><small id="systemStorageDetail">Local fixed drives</small></div><span class="muted" id="systemStorage">—</span></div>
+        <div class="list-row"><div><strong>Battery</strong><small id="systemBatteryDetail">Charge and power status</small></div><span class="muted" id="systemBattery">—</span></div>
+        <div class="list-row"><div><strong>Last boot</strong><small id="systemUptimeDetail">Windows startup time</small></div><span class="muted" id="systemUptime">—</span></div>
       </div>
     </div>
   </div>
@@ -85,15 +88,15 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10
 </section>
 
 <section class="page" id="page-usage">
-  <h2 class="page-title">Computer Usage Analytics</h2><p class="page-desc">Advanced monitoring is planned. No application activity is being collected in Phase 1.</p>
+  <h2 class="page-title">Computer Usage Analytics</h2><p class="page-desc">Application and active/idle tracking are not included in Phase 2. No application activity is collected.</p>
   <div class="grid stats">
-    <div class="card"><div class="stat-top">Active time <span>◷</span></div><div class="stat-value">—</div><div class="stat-foot">Awaiting local agent</div></div>
-    <div class="card"><div class="stat-top">Idle time <span>⌁</span></div><div class="stat-value">—</div><div class="stat-foot">Awaiting local agent</div></div>
-    <div class="card"><div class="stat-top">Top application <span>▣</span></div><div class="stat-value">—</div><div class="stat-foot">Awaiting local agent</div></div>
+    <div class="card"><div class="stat-top">Active time <span>◷</span></div><div class="stat-value">—</div><div class="stat-foot">Not collected in Phase 2</div></div>
+    <div class="card"><div class="stat-top">Idle time <span>⌁</span></div><div class="stat-value">—</div><div class="stat-foot">Not collected in Phase 2</div></div>
+    <div class="card"><div class="stat-top">Top application <span>▣</span></div><div class="stat-value">—</div><div class="stat-foot">Not collected in Phase 2</div></div>
     <div class="card"><div class="stat-top">Tracked sessions <span>▤</span></div><div class="stat-value">0</div><div class="stat-foot">No sessions recorded</div></div>
   </div>
-  <div class="card"><div class="section-head"><h3>Application usage</h3><span class="tag amber">Not connected</span></div><div class="empty">Application duration charts will appear here after the Windows agent is implemented and approved.</div></div>
-  <div class="notice">Privacy by design: planned tracking will record application names and durations only. No keystrokes, screenshots, passwords or document contents.</div>
+  <div class="card"><div class="section-head"><h3>Application usage</h3><span class="tag amber">Not collected</span></div><div class="empty">This feature is planned for a later phase. The Phase 2 agent only reads system metrics and does not record application names or activity.</div></div>
+  <div class="notice">Privacy by design: Phase 2 does not collect application names, activity, keystrokes, screenshots, passwords or document contents.</div>
 </section>
 
 <section class="page" id="page-wellbeing">
@@ -138,7 +141,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10
       <div class="list">
         <div class="list-row"><div><strong>Storage mode</strong><small>Browser localStorage</small></div><span class="tag green">Local</span></div>
         <div class="list-row"><div><strong>Dashboard access</strong><small>This browser on this device</small></div><span class="tag green">Local only</span></div>
-        <div class="list-row"><div><strong>Windows startup</strong><small>Not configured in Phase 1</small></div><span class="tag amber">Later phase</span></div>
+        <div class="list-row"><div><strong>Windows startup</strong><small>Not configured</small></div><span class="tag amber">Later phase</span></div>
         <div class="list-row"><div><strong>Monitoring level</strong><small>Advanced – planned</small></div><span class="tag amber">Later phase</span></div>
       </div>
     </div>
@@ -146,16 +149,114 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10
   </div>
 </section>
 </div>
-<footer class="footer">LifeOps Phase 1 · Local browser prototype · No cloud account or AI required</footer>
+<footer class="footer">LifeOps Phase 2 · Local Windows metrics agent · No cloud account or AI required</footer>
 </main>
 </div>
 <script>
 const KEY="lifeops_phase1_v1";
 let state={schedules:[],preferences:{breakInterval:"45",sleepTime:"22:00"}};
+const pageStartedAt=performance.now();
+let activeTabMs=0;
+let visibleSince=document.visibilityState==="visible"?performance.now():null;
+let windowsMetrics=null;
+let metricsRequestInFlight=false;
+const isAgentPage=location.protocol==="http:"&&location.hostname==="127.0.0.1"&&location.port==="8765";
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object")state={...state,...x};}catch(e){console.warn("Could not load LifeOps data",e)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderSchedules()}
-function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const label={dashboard:"Dashboard",system:"System Management",usage:"Usage Analytics",wellbeing:"Digital Well-being",automation:"Automation Centre",reports:"Reports & History",settings:"Settings"};document.getElementById("topTitle").textContent=label[name]||"LifeOps";window.scrollTo(0,0)}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const label={dashboard:"Dashboard",system:"System Management",usage:"Usage Analytics",wellbeing:"Digital Well-being",automation:"Automation Centre",reports:"Reports & History",settings:"Settings"};document.getElementById("topTitle").textContent=label[name]||"LifeOps";if(name==="dashboard")updateDashboardStats();window.scrollTo(0,0)}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function formatDuration(milliseconds){const seconds=Math.floor(Math.max(0,milliseconds)/1000);const hours=Math.floor(seconds/3600);const minutes=Math.floor(seconds%3600/60);return [hours,minutes,seconds%60].map(value=>String(value).padStart(2,"0")).join(":")}
+function updateDashboardStats(){
+ const now=performance.now();
+ document.getElementById("activeTabTime").textContent=formatDuration(activeTabMs+(visibleSince===null?0:now-visibleSince));
+ if(windowsMetrics){
+  const uptimeMs=Date.now()-Date.parse(windowsMetrics.bootTime);
+  document.getElementById("computerUptime").textContent=formatDuration(uptimeMs);
+  document.getElementById("computerUptimeFoot").textContent="Since "+new Date(windowsMetrics.bootTime).toLocaleString();
+ }
+}
+function formatPercent(value){return Number.isFinite(value)?value.toFixed(1)+"%":"—"}
+function formatGB(bytes){return Number.isFinite(bytes)?(bytes/1073741824).toFixed(1)+" GB":"—"}
+function setAgentOffline(message){
+ windowsMetrics=null;
+ document.getElementById("agentConnection").textContent="● AGENT OFFLINE";
+ document.getElementById("agentConnection").classList.add("offline");
+ document.getElementById("systemAgentStatus").textContent="Agent not connected";
+ document.getElementById("systemAgentStatus").className="tag amber";
+ document.getElementById("phase2AgentStatus").textContent="Agent offline";
+ document.getElementById("phase2AgentStatus").className="tag amber";
+ document.getElementById("agentNotice").textContent=message;
+ for(const id of ["computerUptime","cpuUsage","memoryUsage","storageSummary","batterySummary","systemCpu","systemMemory","systemStorage","systemBattery","systemUptime"])document.getElementById(id).textContent="—";
+ document.getElementById("computerUptimeFoot").textContent="Windows agent required";
+ document.getElementById("memoryUsageFoot").textContent="Live Windows metric";
+ document.getElementById("storageSummaryFoot").textContent="Live Windows metric";
+ document.getElementById("batterySummaryFoot").textContent="Live Windows metric";
+ document.getElementById("systemMemoryDetail").textContent="Live physical memory utilization";
+ document.getElementById("systemStorageDetail").textContent="Local fixed drives";
+ document.getElementById("systemBatteryDetail").textContent="Charge and power status";
+ document.getElementById("systemUptimeDetail").textContent="Windows startup time";
+ updateDashboardStats();
+}
+function renderWindowsMetrics(metrics){
+ if(!metrics||!Number.isFinite(metrics.cpuPercent)||!Number.isFinite(metrics.memory?.usedPercent)||!Number.isFinite(Date.parse(metrics.bootTime))||!Array.isArray(metrics.drives)||!metrics.battery)throw new Error("The local agent returned invalid metrics.");
+ windowsMetrics=metrics;
+ const cpu=formatPercent(metrics.cpuPercent),memory=formatPercent(metrics.memory.usedPercent);
+ const memoryUsed=formatGB(metrics.memory.totalBytes-metrics.memory.availableBytes),memoryTotal=formatGB(metrics.memory.totalBytes);
+ const systemDrive=metrics.drives.find(d=>d.drive.toUpperCase()===metrics.systemDrive.toUpperCase())||metrics.drives[0];
+ document.getElementById("cpuUsage").textContent=cpu;
+ document.getElementById("systemCpu").textContent=cpu;
+ document.getElementById("memoryUsage").textContent=memory;
+ document.getElementById("systemMemory").textContent=memory;
+ document.getElementById("memoryUsageFoot").textContent=memoryUsed+" used of "+memoryTotal;
+ document.getElementById("systemMemoryDetail").textContent=memoryUsed+" used of "+memoryTotal;
+ if(systemDrive){
+  document.getElementById("storageSummary").textContent=systemDrive.drive+" · "+formatPercent(systemDrive.usedPercent);
+  document.getElementById("storageSummaryFoot").textContent=formatGB(systemDrive.freeBytes)+" free of "+formatGB(systemDrive.sizeBytes);
+  document.getElementById("systemStorage").textContent=formatGB(systemDrive.freeBytes)+" free";
+  document.getElementById("systemStorageDetail").textContent=metrics.drives.map(d=>d.drive+": "+formatGB(d.freeBytes)+" free").join(" · ");
+ }else{
+  document.getElementById("storageSummary").textContent="Unavailable";
+  document.getElementById("storageSummaryFoot").textContent="No local fixed drives found";
+  document.getElementById("systemStorage").textContent="Unavailable";
+  document.getElementById("systemStorageDetail").textContent="No local fixed drives found";
+ }
+ document.getElementById("batterySummary").textContent=metrics.battery.present?formatPercent(metrics.battery.chargePercent):"No battery";
+ document.getElementById("batterySummaryFoot").textContent=metrics.battery.status;
+ document.getElementById("systemBattery").textContent=metrics.battery.present?formatPercent(metrics.battery.chargePercent):"Not detected";
+ document.getElementById("systemBatteryDetail").textContent=metrics.battery.status;
+ document.getElementById("systemUptime").textContent=new Date(metrics.bootTime).toLocaleString();
+ document.getElementById("systemUptimeDetail").textContent="Computer uptime: "+formatDuration(Date.now()-Date.parse(metrics.bootTime));
+ document.getElementById("agentConnection").textContent="● LIVE METRICS";
+ document.getElementById("agentConnection").classList.remove("offline");
+ document.getElementById("systemAgentStatus").textContent="Connected";
+ document.getElementById("systemAgentStatus").className="tag green";
+ document.getElementById("phase2AgentStatus").textContent="Connected";
+ document.getElementById("phase2AgentStatus").className="tag green";
+ document.getElementById("agentNotice").textContent="Connected to the local Windows agent. Metrics refresh every 5 seconds. No application activity is collected.";
+ updateDashboardStats();
+}
+async function refreshAgentMetrics(){
+ if(metricsRequestInFlight)return;
+ metricsRequestInFlight=true;
+ try{
+  const response=await fetch("/api/metrics",{cache:"no-store"});
+  if(!response.ok)throw new Error("The local agent returned HTTP "+response.status+".");
+  renderWindowsMetrics(await response.json());
+ }catch(error){
+  setAgentOffline("Could not read Windows metrics ("+(error instanceof Error?error.message:String(error))+"). Start Start-LifeOps.cmd on Windows and keep its window open.");
+ }finally{metricsRequestInFlight=false}
+}
+document.addEventListener("visibilitychange",()=>{
+ const now=performance.now();
+ if(document.visibilityState==="hidden"&&visibleSince!==null){activeTabMs+=now-visibleSince;visibleSince=null}
+ else if(document.visibilityState==="visible"&&visibleSince===null)visibleSince=now;
+ if(document.visibilityState==="visible"&&isAgentPage)refreshAgentMetrics();
+ updateDashboardStats();
+});
+updateDashboardStats();
+setInterval(updateDashboardStats,1000);
+if(isAgentPage){refreshAgentMetrics();setInterval(refreshAgentMetrics,5000)}
+else setAgentOffline("Open http://127.0.0.1:8765 using Start-LifeOps.cmd on Windows to see live system metrics.");
 function safeDateTime(s){return new Date(s.date+"T"+s.time+":00")}
 function renderSchedules(){
  const n=state.schedules.length;document.getElementById("scheduleCount").textContent=n;document.getElementById("scheduleCount2").textContent=n+" schedules";
